@@ -2,23 +2,37 @@
 <%- include("partials/header") %>
 
 <main>
-  <h1><%= title %></h1>
+    <h1><%= title %></h1>
 
-  <ul>
     <% if (categories && categories.length > 0) { %>
 
-      <% categories.forEach(category => { %>
-        <li>
-          <a href="/category/<%= category.category_id %>">
-            <%= category.category_name %>
-          </a>
-        </li>
-      <% }) %>
+        <ul>
+            <% categories.forEach(category => { %>
+                <li>
+                    <%= category.category_name %>
+
+                    <a href="/category/<%= category.category_id %>">
+                        View
+                    </a>
+
+                    <a href="/edit-category/<%= category.category_id %>">
+                        Edit
+                    </a>
+                </li>
+            <% }); %>
+        </ul>
 
     <% } else { %>
-      <li>No categories found.</li>
+
+        <p>No categories found.</p>
+
     <% } %>
-  </ul>
+      <a href="/new-category">Add New Category</a>
+
+
 </main>
 
-<%- include("partials/footer") %>
+<%- include('partials/footer') %>
+
+
+
