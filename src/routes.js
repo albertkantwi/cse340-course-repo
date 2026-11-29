@@ -22,7 +22,9 @@ import {
 
 import {
     showCategoriesPage,
-    showCategoryById
+    showCategoryById,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 } from './controllers/categories.js';
 
 import { testErrorPage } from './controllers/errors.js';
@@ -48,6 +50,8 @@ router.post('/new-project', projectValidation, processNewProjectForm);
 
 router.get('/categories', showCategoriesPage);
 router.get('/category/:id', showCategoryById);
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 // error-handling routes
 router.get('/test-error', testErrorPage);
